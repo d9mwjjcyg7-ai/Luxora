@@ -1,2 +1,2 @@
 # Luxora
-LUXORA - Timeless elegance
+LUXORA - EST.2026
