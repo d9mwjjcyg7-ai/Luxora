@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171512">
+  <title>LUXORA — Timeless elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #171512;
+      --panel: #211e19;
+      --gold: #b99a62;
+      --gold-light: #d7c08f;
+      --cream: #e8dfd0;
+      --muted: #b8ad9b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--black);
+      color: var(--cream);
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 300;
+    }
+    .wrap { width: min(100% - 36px, 1080px); margin: 0 auto; }
+    header { text-align: center; padding: 54px 0 30px; }
+    .brand {
+      display: inline-block;
+      margin: 0;
+      color: var(--gold-light);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(58px, 11vw, 104px);
+      letter-spacing: .19em;
+      padding-left: .19em;
+      line-height: .95;
+    }
+    .rule {
+      width: 220px; max-width: 55%; height: 1px; margin: 20px auto 12px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .est { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .42em; padding-left: .42em; }
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 30px;
+      border-top: 1px solid rgba(185,154,98,.32);
+      border-bottom: 1px solid rgba(185,154,98,.32);
+      padding: 17px 8px; margin: 16px auto 34px;
+    }
+    nav a {
+      color: var(--cream); text-decoration: none; text-transform: uppercase;
+      font-size: 10px; letter-spacing: .2em; transition: color .2s;
+    }
+    nav a:hover, nav a:focus { color: var(--gold-light); }
+    .search-area { text-align: center; padding: 22px 0 34px; }
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 5vw, 42px); font-weight: 400;
+      letter-spacing: .06em; color: var(--gold-light); margin: 0 0 10px;
+    }
+    .intro { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0 auto 23px; }
+    .search-box {
+      display: flex; width: min(100%, 590px); margin: 0 auto;
+      border: 1px solid var(--gold); background: transparent;
+    }
+    .search-box input {
+      min-width: 0; flex: 1; background: transparent; border: 0; outline: 0;
+      color: var(--cream); padding: 16px 17px; font: 300 12px Montserrat, sans-serif;
+    }
+    .search-box input::placeholder { color: #988e7e; }
+    .search-box button {
+      background: var(--gold); color: var(--black); border: 0; padding: 0 22px;
+      text-transform: uppercase; letter-spacing: .15em; font: 500 10px Montserrat, sans-serif;
+      cursor: pointer;
+    }
+    .categories { padding: 26px 0 62px; }
+    .category-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px;
+    }
+    .category {
+      min-height: 155px; border: 1px solid var(--gold); background: var(--panel);
+      color: var(--cream); display: flex; align-items: center; justify-content: center;
+      text-align: center; text-decoration: none; position: relative; padding: 20px;
+      transition: background .2s, transform .2s;
+    }
+    .category::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(185,154,98,.25); pointer-events: none; }
+    .category:hover, .category:focus { background: #2b261e; transform: translateY(-2px); }
+    .category span {
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px;
+      color: var(--gold-light); letter-spacing: .04em;
+    }
+    .results {
+      min-height: 30px; text-align: center; color: var(--muted);
+      font-size: 12px; line-height: 1.8; margin: 22px 0 0;
+    }
+    .login-section {
+      border-top: 1px solid rgba(185,154,98,.35);
+      padding: 48px 0 60px; margin-top: 8px;
+    }
+    .login-card {
+      width: min(100%, 440px); margin: 22px auto 0; padding: 26px;
+      border: 1px solid var(--gold); background: var(--panel); position: relative;
+    }
+    .login-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(185,154,98,.22); pointer-events: none; }
+    .login-card form { position: relative; }
+    label { display: block; color: var(--muted); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin: 16px 0 8px; }
+    .login-card input {
+      width: 100%; padding: 13px 12px; border: 1px solid rgba(185,154,98,.55);
+      background: #171512; color: var(--cream); outline: none; font: 12px Montserrat, sans-serif;
+    }
+    .login-card input:focus { border-color: var(--gold-light); }
+    .login-card button {
+      width: 100%; margin-top: 22px; padding: 14px; border: 0;
+      background: var(--gold); color: var(--black); cursor: pointer;
+      font: 500 10px Montserrat, sans-serif; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .note { color: #a99e8d; font-size: 10px; line-height: 1.7; text-align: center; margin: 15px 0 0; }
+    #login-message { color: var(--gold-light); font-size: 11px; text-align: center; line-height: 1.6; margin: 14px 0 0; }
+    footer { border-top: 1px solid rgba(185,154,98,.2); padding: 20px 0 28px; text-align: center; color: #8e8475; font-size: 9px; letter-spacing: .15em; }
+    @media (max-width: 650px) {
+      header { padding-top: 44px; }
+      nav { gap: 15px 18px; }
+      nav a { font-size: 9px; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category { min-height: 115px; }
+      .login-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap" id="start">
+    <h1 class="brand">LUXORA</h1>
+    <div class="rule"></div>
+    <p class="est">EST. 2026</p>
+  </header>
+
+  <main class="wrap">
+    <nav aria-label="Nawigacja główna">
+      <a href="#szukaj">Wyszukaj</a>
+      <a href="#kosmetyki">Kosmetyki</a>
+      <a href="#perfumy">Perfumy</a>
+      <a href="#elektronika">Elektronika</a>
+      <a href="#konto">Logowanie</a>
+    </nav>
+
+    <section class="search-area" id="szukaj">
+      <h2>Odkryj LUXORA</h2>
+      <p class="intro">Wyszukaj przedmiot, którego szukasz.</p>
+      <form class="search-box" id="search-form">
+        <input id="search-input" type="search" placeholder="Wpisz nazwę przedmiotu..." aria-label="Wpisz nazwę przedmiotu">
+        <button type="submit">Szukaj</button>
+      </form>
+      <p class="results" id="search-result" aria-live="polite">Katalog jest jeszcze pusty. Wkrótce pojawią się tu produkty.</p>
+    </section>
+
+    <section class="categories" aria-label="Kategorie produktów">
+      <h2 style="text-align:center">Kategorie</h2>
+      <div class="category-grid">
+        <a class="category" id="kosmetyki" href="#szukaj" data-category="Kosmetyki"><span>Kosmetyki</span></a>
+        <a class="category" id="perfumy" href="#szukaj" data-category="Perfumy"><span>Perfumy</span></a>
+        <a class="category" id="elektronika" href="#szukaj" data-category="Elektronika"><span>Elektronika</span></a>
+      </div>
+      <p class="results" id="category-result" aria-live="polite"></p>
+    </section>
+
+    <section class="login-section" id="konto">
+      <h2 style="text-align:center">Twoje konto</h2>
+      <p class="intro" style="text-align:center">Zaloguj się do LUXORA</p>
+      <div class="login-card">
+        <form id="login-form">
+          <label for="email">E-mail lub nazwa użytkownika</label>
+          <input id="email" name="email" type="text" autocomplete="username" placeholder="Wpisz e-mail lub nazwę użytkownika" required>
+          <label for="password">Hasło</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Wpisz hasło" required>
+          <button type="submit">Zaloguj się</button>
+          <p id="login-message" aria-live="polite"></p>
+        </form>
+        <p class="note">To na razie wersja demonstracyjna. Formularz nie wysyła ani nie zapisuje danych logowania. Prawdziwe konta wymagają bezpiecznego systemu logowania.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">LUXORA · TIMELESS ELEGANCE</footer>
+
+  <script>
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+    const searchResult = document.getElementById('search-result');
+    searchForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const query = searchInput.value.trim();
+      searchResult.textContent = query
+        ? 'Nie znaleziono jeszcze produktów dla: „' + query + '”. Katalog jest w przygotowaniu.'
+        : 'Wpisz nazwę przedmiotu, aby rozpocząć wyszukiwanie.';
+    });
+
+    document.querySelectorAll('.category').forEach(function (item) {
+      item.addEventListener('click', function () {
+        document.getElementById('category-result').textContent =
+          'Kategoria „' + item.dataset.category + '” jest przygotowana. Produkty dodamy później.';
+      });
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('login-message').textContent =
+        'Logowanie będzie dostępne po podłączeniu bezpiecznego systemu kont. To demo nie zapisuje Twojego hasła.';
+      document.getElementById('password').value = '';
+    });
+  </script>
+</body>
+</html>
